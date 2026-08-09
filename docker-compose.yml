@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Database Service (Local MongoDB instance)
+  # Note: If you use MongoDB Atlas, you can remove this service and change backend MONGO_URI
+  mongodb:
+    image: mongo:6.0
+    container_name: focusguard-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: always
+
+  # Django AI Service (Computer Vision & ML)
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: focusguard-ai-service
+    ports:
+      - "8000:8000"
+    restart: always
+
+  # Express Backend (Gateway & Sockets)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: focusguard-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongodb:27017/focusguard
+      - JWT_SECRET=change_this_to_a_secure_random_string_in_production
+      - DJANGO_URL=http://ai-service:8000
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+      - ai-service
+    restart: always
+
+  # React Frontend (Nginx Server)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # NOTE: When deploying to production, replace 'localhost' with your server IP or Domain
+        - VITE_API_URL=http://localhost:5000/api
+        - VITE_SOCKET_URL=http://localhost:5000
+    container_name: focusguard-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  mongodb_data:

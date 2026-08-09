@@ -1,0 +1,33 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          bg: '#111827',
+          bgSecondary: '#1F2937',
+          card: '#374151',
+          orange: '#F97316',
+          orangeHover: '#FB923C',
+          textSecondary: '#D1D5DB',
+          success: '#22C55E',
+          warning: '#FACC15',
+          danger: '#EF4444',
+        }
+      },
+      fontFamily: {
+        sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        'glow-orange': '0 0 20px rgba(249, 115, 22, 0.15)',
+        'glow-orange-lg': '0 0 35px rgba(249, 115, 22, 0.25)',
+      }
+    },
+  },
+  plugins: [],
+}

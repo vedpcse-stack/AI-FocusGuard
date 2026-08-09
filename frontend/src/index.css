@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-bg: #FCFBF9;
+  --color-brand-bg-secondary: #FFFFFF;
+  --color-brand-bgSecondary: #FFFFFF;
+  --color-brand-card: #FFFFFF;
+  --color-brand-primary: #EA580C;
+  --color-brand-primary-hover: #C2410C;
+  --color-brand-primary-dark: #9A3412;
+  --color-brand-secondary: #F97316;
+  --color-brand-secondary-hover: #EA580C;
+  --color-brand-text: #0F172A;
+  --color-brand-text-secondary: #475569;
+  --color-brand-border: #E2E8F0;
+  --color-brand-success: #10B981;
+  --color-brand-warning: #F59E0B;
+  --color-brand-danger: #EF4444;
+
+  --color-brand-orange: #EA580C;
+  --color-brand-orange-hover: #C2410C;
+  --color-brand-orange-dark: #9A3412;
+
+  --shadow-glow-primary: 0 10px 30px -10px rgba(234, 88, 12, 0.15);
+  --shadow-glow-primary-lg: 0 20px 40px -15px rgba(234, 88, 12, 0.25);
+  --shadow-glow-secondary: 0 10px 30px -10px rgba(249, 115, 22, 0.15);
+  --shadow-glow-orange: 0 0 20px rgba(249, 115, 22, 0.15);
+  --shadow-glow-orange-lg: 0 0 35px rgba(249, 115, 22, 0.25);
+
+  --font-sans: 'Outfit', 'Inter', 'system-ui', 'sans-serif';
+}
+
+/* Dark mode theme color overrides */
+:root.dark, html.dark, .dark {
+  --color-brand-bg: #121212;
+  --color-brand-bg-secondary: #1E1E1E;
+  --color-brand-bgSecondary: #1E1E1E;
+  --color-brand-card: #1E1E1E;
+  --color-brand-primary: #F97316;
+  --color-brand-primary-hover: #FB923C;
+  --color-brand-primary-dark: #EA580C;
+  --color-brand-secondary: #FB923C;
+  --color-brand-secondary-hover: #F97316;
+  --color-brand-text: #F5F5F7;
+  --color-brand-text-secondary: #A1A1AA;
+  --color-brand-border: rgba(255, 255, 255, 0.08);
+  --color-brand-success: #10B981;
+  --color-brand-warning: #F59E0B;
+  --color-brand-danger: #EF4444;
+
+  --color-brand-orange: #F97316;
+  --color-brand-orange-hover: #FB923C;
+  --color-brand-orange-dark: #EA580C;
+
+  --shadow-glow-primary: 0 10px 30px -10px rgba(249, 115, 22, 0.25);
+  --shadow-glow-primary-lg: 0 20px 40px -15px rgba(249, 115, 22, 0.35);
+  --shadow-glow-secondary: 0 10px 30px -10px rgba(251, 146, 60, 0.25);
+  --shadow-glow-orange: 0 0 20px rgba(249, 115, 22, 0.25);
+  --shadow-glow-orange-lg: 0 0 35px rgba(249, 115, 22, 0.35);
+}
+
+/* Smooth theme transition for color, background, borders, and shadows */
+body, aside, header, main, .glass-card, .glass-panel, table, tr, td, th, p, span, button, input, select, label, form {
+  transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 350ms;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-bg text-brand-text antialiased;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-primary/10 rounded-full hover:bg-brand-primary/30 transition-colors duration-200;
+}
+
+/* Design Systems & Utilities */
+.glass-panel {
+  @apply bg-brand-bgSecondary/60 backdrop-blur-xl border border-brand-border shadow-2xl;
+}
+
+.glass-card {
+  @apply bg-brand-card/45 backdrop-blur-xl border border-brand-border transition-all duration-300 rounded-[20px];
+}
+.glass-card:hover {
+  @apply border-brand-primary/20;
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-primary-dark) 100%);
+  color: white;
+  box-shadow: var(--shadow-glow-primary);
+  @apply font-semibold transition-all duration-300 scale-100 hover:scale-[1.02] active:scale-[0.98];
+}
+.btn-gradient:hover {
+  background: linear-gradient(135deg, var(--color-brand-primary-hover) 0%, var(--color-brand-primary) 100%);
+  box-shadow: var(--shadow-glow-primary-lg);
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow spotlight utilities */
+.glow-blur {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, rgba(0,0,0,0) 70%);
+}
+
+/* Keyframe animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+.animate-float {
+  animation: float 5s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.5));
+  }
+}
+
+.pulse-glow-orange {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* Base Form Inputs focus states */
+input, select, textarea {
+  @apply transition-all duration-200 focus:ring-2 focus:ring-brand-primary/20;
+}
+
+/* Theme support for layouts, sidebars, headers, and cards in light mode */
+:root:not(.dark) aside, 
+:root:not(.dark) header {
+  background-color: var(--color-brand-bg-secondary) !important;
+  border-color: var(--color-brand-border) !important;
+}
+:root:not(.dark) main {
+  background-color: var(--color-brand-bg) !important;
+}
+:root:not(.dark) main .bg-white\/\[0\.03\],
+:root:not(.dark) main .bg-white\/\[0\.02\],
+:root:not(.dark) main .bg-brand-primary\/\[0\.03\] {
+  background-color: var(--color-brand-bg-secondary) !important;
+  border-color: var(--color-brand-border) !important;
+}
+:root:not(.dark) main .border-white\/\[0\.04\],
+:root:not(.dark) main .border-white\/\[0\.03\],
+:root:not(.dark) main .border-white\/\[0\.05\],
+:root:not(.dark) main .border-white\/10 {
+  border-color: var(--color-brand-border) !important;
+}
+:root:not(.dark) main .text-white,
+:root:not(.dark) main .text-slate-200 {
+  color: var(--color-brand-text) !important;
+}
+:root:not(.dark) main .text-slate-300 {
+  color: var(--color-brand-text-secondary) !important;
+}
+
+/* Ensure page titles (with white-to-slate gradients) are readable in light mode */
+:root:not(.dark) main .bg-gradient-to-r.from-white.to-slate-400,
+:root:not(.dark) .bg-gradient-to-r.from-white.to-slate-400 {
+  background-image: linear-gradient(to right, var(--color-brand-text), var(--color-brand-text-secondary)) !important;
+}
+
+

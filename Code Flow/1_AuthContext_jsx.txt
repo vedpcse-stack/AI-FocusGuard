@@ -1,0 +1,47 @@
+App starts
+    ↓
+AuthProvider mounts
+    ↓
+useEffect checks localStorage
+    ↓
+Token exists?
+    ├── Yes → Restore user + set Authorization header
+    └── No  → user remains null
+    ↓
+loading = false
+
+
+User logs in
+    ↓
+POST /auth/login
+    ↓
+Backend verifies credentials
+    ↓
+Backend returns JWT + user
+    ↓
+Save token in localStorage
+    ↓
+Save user in localStorage
+    ↓
+Set Axios Authorization header
+    ↓
+setUser(userData)
+    ↓
+App knows user is authenticated
+
+
+Later protected API request
+    ↓
+Axios sends Bearer token
+    ↓
+Backend checks JWT
+    ↓
+Token valid?
+    ├── Yes → return data
+    └── No → 401
+                 ↓
+            interceptor
+                 ↓
+        clear authentication data
+                 ↓
+            redirect /login

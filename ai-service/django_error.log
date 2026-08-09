@@ -1,0 +1,1 @@
+process_frame returned error: MediaPipe failed: only 0-dimensional arrays can be converted to Python scalars. Fallback failed: Unknown C++ exception from OpenCV code

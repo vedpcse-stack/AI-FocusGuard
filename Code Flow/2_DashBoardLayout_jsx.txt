@@ -1,0 +1,34 @@
+User Login
+      │
+      ▼
+DashboardLayout Loads
+      │
+      ▼
+Get User from AuthContext
+      │
+      ▼
+Load Previous Notifications
+      │
+      ▼
+Connect Socket.IO
+      │
+      ▼
+Join Student Room
+      │
+      ▼
+Receive Live Notifications
+      │
+      ▼
+Update Notification State
+      │
+      ▼
+Render Sidebar + Navbar + Current Page
+      │
+      ▼
+User Interacts
+      │
+      ├── Change Theme
+      ├── Open Sidebar
+      ├── Read Notifications
+      ├── Navigate Pages
+      └── Logout
