@@ -296,7 +296,7 @@ const LiveStudy = () => {
 
       intervalRef.current = setInterval(() => {
         captureAndLogFrame(sessionRes.data._id);
-      }, 400);
+      }, 200);
     } catch (error) {
       console.error("Failed to start session/camera:", error);
       alert("Camera permission denied or camera device is busy.");
